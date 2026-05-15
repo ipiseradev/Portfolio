@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Aptos", "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --color-background: oklch(0.982 0.004 255);
+  --color-foreground: oklch(0.17 0.02 258);
+  --color-muted: oklch(0.52 0.02 258);
+  --color-border: oklch(0.9 0.012 255);
+  --color-card: oklch(1 0 0);
+  --color-accent: oklch(0.62 0.18 252);
+  --color-accent-foreground: oklch(0.99 0 0);
+
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.05), 0 12px 36px oklch(0.16 0.05 258 / 0.09);
+  --shadow-glow: 0 0 80px oklch(0.62 0.18 252 / 0.22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(circle at top left, oklch(0.88 0.05 245 / 0.22), transparent 24%),
+      radial-gradient(circle at top right, oklch(0.86 0.04 210 / 0.18), transparent 22%),
+      linear-gradient(to bottom, oklch(1 0 0 / 0.35), transparent 18%);
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at top left, oklch(0.45 0.12 252 / 0.16), transparent 24%),
+      radial-gradient(circle at top right, oklch(0.42 0.08 210 / 0.13), transparent 22%),
+      linear-gradient(to bottom, oklch(0.18 0.02 255 / 0.55), transparent 18%);
+  }
+
+  ::selection {
+    @apply bg-accent/20 text-foreground;
+  }
+}
+
+.dark {
+  --color-background: oklch(0.12 0.018 255);
+  --color-foreground: oklch(0.96 0.01 255);
+  --color-muted: oklch(0.69 0.016 255);
+  --color-border: oklch(0.24 0.015 255);
+  --color-card: oklch(0.16 0.018 255);
+  --color-accent: oklch(0.72 0.16 252);
+  --color-accent-foreground: oklch(0.14 0.02 255);
+
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.32), 0 18px 46px oklch(0 0 0 / 0.42);
+  --shadow-glow: 0 0 90px oklch(0.72 0.16 252 / 0.28);
+}
+
+@utility glass {
+  @apply border border-border/70 bg-card/70 backdrop-blur-xl;
+}
+
+@utility text-gradient {
+  @apply bg-gradient-to-r from-accent via-sky-400 to-cyan-400 bg-clip-text text-transparent;
+}
